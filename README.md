@@ -53,7 +53,7 @@ The random-sample audit (2026-11-07) worked differently. Four Claude Opus 5.5 au
 | `source_evidence` | the source text the verdict rests on |
 | `source` | PMID or NCT number, URL, and for trial summaries the SHA-256 of the stored registry snapshot |
 | `written_by`, `flagged_by`, `verified_by` | the model at each step |
-| `fixed_on_site` | whether the live record no longer carries the error |
+| `fixed_on_site` | true if the corrected text was found or the original erroneous text was absent at the time of the check |
 
 ## Known gaps
 
@@ -75,4 +75,4 @@ The random-sample audit (2026-11-07) worked differently. Four Claude Opus 5.5 au
 
 ## Contact
 
-Corrections and questions: corrections@risconlabs.com. Collaboration: alex@risconlabs.com.
+Corrections and questions: <corrections@risconlabs.com>. Collaboration: <hello@risconlabs.com>.
