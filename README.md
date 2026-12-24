@@ -8,7 +8,7 @@ This first release (2026-11-07) holds **545 judged statements**:
 
 | verdict | count |
 |---|---|
-| confirmed error (fixed on the live site) | 492 |
+| confirmed error (491 fixed on the live site) | 492 |
 | flagged by a judge, rejected on verification | 38 |
 | flagged by an auditor, sentence left unchanged after recheck | 15 |
 
@@ -51,7 +51,7 @@ The random-sample audit (2026-11-07) worked differently. Four Claude Opus 5.5 au
 | `corrected_text` | the verified correction (for the random-sample audit: the auditor's proposed fix) |
 | `problem` | why it is wrong, or why the flag was rejected |
 | `source_evidence` | the source text the verdict rests on |
-| `source` | PMID or NCT number, URL, and for trial summaries the SHA-256 of the stored registry snapshot |
+| `source` | PMID or NCT number, URL, and for trial summaries the SHA-256 of the stored registry snapshot; judgment commentaries list every cited paper in `cites` (record, PMID, URL) |
 | `written_by`, `flagged_by`, `verified_by` | the model at each step |
 | `fixed_on_site` | true if the corrected text was found or the original erroneous text was absent at the time of the check |
 
@@ -63,6 +63,7 @@ The random-sample audit (2026-11-07) worked differently. Four Claude Opus 5.5 au
   - 1 from the 2026-11-06 paper pass
   - the difference in the random-sample audit (48 in the log, 47 detected here)
   - 4 corrections to Korean-language judgments
+- `IATHEON-ERR-0134` is confirmed but not fixed: on 2026-12-25 the live site still showed the sentence. The cited abstract does not state the recruitment status, which is why it was flagged. ClinicalTrials.gov does list the trial (NCT02568839) as active and not recruiting. The first release marked this row as fixed.
 - The 2026-11-06 passes keep only the before-and-after text, without severity or source excerpts.
 - All verification was done by one model family (Claude Opus 5.5). Its errors are not measured in this release.
 
